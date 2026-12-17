@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Good Haven Kindergarten | Ongata Rongai, Kajiado County</title>
+  <meta name="description" content="A safe, joyful, and wheelchair-accessible early-years kindergarten in Ongata Rongai, Kajiado County, Kenya for children aged 3 to 6." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FDFCF8;
+      --bg-sage: #F4F6F0;
+      --bg-sky: #F0F7FA;
+      --bg-amber-soft: #FEF9E7;
+      --text-dark: #0F172A;
+      --text-body: #475569;
+      --text-muted: #64748B;
+      --green: #15803D;
+      --green-dark: #166534;
+      --amber: #FBBF24;
+      --sky: #0284C7;
+      --border: #E7E5E4;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-display {
+      font-family: "Fredoka", ui-rounded, system-ui, sans-serif;
+      margin: 0;
+    }
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 64px;
+      background: rgba(253, 252, 248, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .navbar-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 22px;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-body);
+      white-space: nowrap;
+      transition: color 150ms ease;
+    }
+    .nav-links a:hover { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-amber { background: var(--amber); color: var(--text-dark); }
+    .btn-amber:hover { background: #FCD34D; }
+    .btn-green { background: var(--green); color: #fff; padding: 12px 24px; border-radius: 16px; }
+    .btn-green:hover { background: var(--green-dark); }
+    .btn-outline { background: #fff; color: var(--text-dark); border-color: #D6D3D1; padding: 12px 24px; border-radius: 16px; }
+    .btn-outline:hover { border-color: var(--green); background: #F0FDF4; }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+    }
+    .mobile-drawer {
+      display: none;
+      background: var(--bg-cream);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px 20px;
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-weight: 500;
+      color: var(--text-body);
+    }
+    .mobile-drawer a:hover { background: #FEF3C7; color: var(--green-dark); }
+
+    @media (min-width: 1024px) {
+      .nav-links { display: flex; }
+      .menu-toggle, .mobile-drawer { display: none !important; }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 48px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+    @media (min-width: 960px) {
+      .hero-grid { grid-template-columns: 1.05fr 1fr; gap: 48px; }
+    }
+    .kicker {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+    .hero h1 {
+      margin-top: 12px;
+      font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .hero-subtitle {
+      margin-top: 18px;
+      font-size: 1.05rem;
+      color: var(--text-body);
+      max-width: 540px;
+    }
+    .hero-cta-row {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .hero-visual {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .trust-strip {
+      margin-top: 40px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 768px) {
+      .trust-strip { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    }
+    .trust-item { display: flex; gap: 12px; align-items: flex-start; }
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    .section { padding: 72px 0; }
+    .section-sage { background: var(--bg-sage); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-amber { background: var(--bg-amber-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-title {
+      margin-top: 8px;
+      font-size: clamp(1.8rem, 3vw, 2.35rem);
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+    .section-lead {
+      margin-top: 14px;
+      color: var(--text-body);
+      max-width: 660px;
+    }
+
+    .grid-4 {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 640px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+
+    .grid-3 {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 900px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card:hover { transform: translateY(-4px); }
+
+    .program-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .program-card:hover { transform: translateY(-4px); }
+    .program-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .meta-line { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+    .program-body h3 { margin-top: 6px; font-size: 1.4rem; }
+    .program-body p { margin-top: 10px; font-size: 0.92rem; color: var(--text-body); }
+    .program-list {
+      margin: 18px 0 0;
+      padding: 16px 0 0;
+      list-style: none;
+      border-top: 1px solid #F5F5F4;
+      font-size: 0.88rem;
+      color: var(--text-dark);
+      display: grid;
+      gap: 8px;
+    }
+
+    /* Routine & Info */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    @media (min-width: 960px) { .split-2 { grid-template-columns: 1.3fr 1fr; gap: 48px; } }
+
+    .routine-list {
+      list-style: none;
+      padding: 0;
+      margin: 28px 0 0;
+      display: grid;
+      gap: 12px;
+    }
+    .routine-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .time-nums { font-variant-numeric: tabular-nums; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+
+    .info-panel {
+      background: var(--bg-sky);
+      border: 1px solid #BAE6FD;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+    .access-panel {
+      margin-top: 20px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    /* Form */
+    .form-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 640px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+    label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #D6D3D1;
+      border-radius: 12px;
+      background: var(--bg-cream);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(21, 128, 61, 0.25);
+      border-color: var(--green);
+    }
+
+    /* Footer & Floating WhatsApp */
+    .footer {
+      background: var(--bg-sage);
+      border-top: 1px solid var(--border);
+      padding: 56px 0 84px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .footer-grid { grid-template-columns: repeat(4, 1fr); } }
+    .footer-bottom {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .wa-float {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.875rem;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+    }
+    .wa-float:hover { background: var(--green-dark); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1), transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand">
+        <svg width="36" height="36" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <rect width="44" height="44" rx="12" fill="#FEF3C7"/>
+          <circle cx="31.5" cy="12.5" r="4.5" fill="#F59E0B"/>
+          <path d="M8.5 22.5L21 12L33.5 22.5" stroke="#15803D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 21V33.5C12 34.33 12.67 35 13.5 35H28.5C29.33 35 30 34.33 30 33.5V21" fill="#fff" stroke="#15803D" stroke-width="2.6"/>
+          <path d="M18 35V27.5C18 25.84 19.34 24.5 21 24.5C22.66 24.5 24 25.84 24 27.5V35" fill="#0284C7"/>
+          <path d="M32 34.5C32 30.5 34.8 27.5 38.5 27.5C38.5 31.3 35.8 34.5 32 34.5Z" fill="#22C55E"/>
+        </svg>
+        <span>Good Haven Kindergarten</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#routine">Daily Routine</a>
+        <a href="#admissions">Admissions</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#tour-form" class="btn btn-amber">Book a Visit</a>
+        <button id="menu-btn" class="menu-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#programs">Programs</a>
+      <a href="#routine">Daily Routine</a>
+      <a href="#admissions">Admissions</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:+254743155515" style="font-weight: 700; color: #15803D;">Call: 0743 155515</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-content">
+        <div class="hero-grid">
+          <div style="display:flex; flex-direction:column; justify-content:center;">
+            <p class="kicker">Ongata Rongai, Kajiado County · Early Years (Ages 3–6)</p>
+            <h1>A Safe, Joyful Start for Your Little One</h1>
+            <p class="hero-subtitle">
+              Welcome to Good Haven Kindergarten in Ongata Rongai. We offer a warm, nurturing, and wheelchair-accessible early-years space where children aged 3 to 6 learn through guided play, curiosity, and caring support.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#tour-form" class="btn btn-green">Book a School Tour →</a>
+              <a href="tel:+254743155515" class="btn btn-outline">Call Now: 0743 155515</a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <svg viewBox="0 0 640 380" width="100%" role="img" aria-label="Illustrated sunny Good Haven Kindergarten campus scene">
+              <rect width="640" height="380" rx="18" fill="#F0F9FF"/>
+              <circle cx="540" cy="76" r="42" fill="#FDE68A"/>
+              <circle cx="540" cy="76" r="28" fill="#FBBF24"/>
+              <path d="M0 280 Q180 240 360 270 T640 255 L640 380 L0 380 Z" fill="#BBF7D0"/>
+              <path d="M0 315 Q210 290 430 320 T640 305 L640 380 L0 380 Z" fill="#86EFAC"/>
+              <rect x="150" y="155" width="260" height="145" rx="14" fill="#FFFBEB" stroke="#15803D" stroke-width="4"/>
+              <path d="M130 165 L280 75 L430 165" fill="#FEF3C7" stroke="#15803D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="255" y="220" width="50" height="80" rx="25" fill="#0284C7"/>
+              <rect x="180" y="195" width="48" height="44" rx="8" fill="#BAE6FD" stroke="#15803D" stroke-width="3"/>
+              <rect x="332" y="195" width="48" height="44" rx="8" fill="#BAE6FD" stroke="#15803D" stroke-width="3"/>
+              <path d="M220 300 L340 300 L365 380 L195 380 Z" fill="#FDE68A" opacity="0.8"/>
+              <circle cx="95" cy="215" r="36" fill="#22C55E"/>
+              <rect x="89" y="242" width="12" height="52" rx="4" fill="#78350F"/>
+              <circle cx="515" cy="220" r="34" fill="#16A34A"/>
+              <rect x="509" y="245" width="12" height="48" rx="4" fill="#78350F"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-item">
+            <div class="icon-box" style="background:#ECFDF5; color:#15803D;">✓</div>
+            <div>
+              <strong class="font-display">Safe Environment</strong>
+              <p style="font-size:0.86rem; color:var(--text-body);">Supervised classrooms and secure play areas.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="icon-box" style="background:#E0F2FE; color:#0284C7;">♿</div>
+            <div>
+              <strong class="font-display">Wheelchair Accessible</strong>
+              <p style="font-size:0.86rem; color:var(--text-body);">Accessible entrance and accessible parking lot.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="icon-box" style="background:#FEF3C7; color:#B45309;">★</div>
+            <div>
+              <strong class="font-display">Early Years 3 – 6</strong>
+              <p style="font-size:0.86rem; color:var(--text-body);">Playgroup, PP1 &amp; PP2 foundations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section reveal">
+      <div class="container">
+        <p class="kicker">About Good Haven Kindergarten</p>
+        <h2 class="section-title">A Nurturing, Inclusive Learning Space in Ongata Rongai</h2>
+        <p class="section-lead">Located in Ongata Rongai, Kajiado County, Good Haven Kindergarten welcomes families into a safe, cheerful early-years community where attentive teachers nurture every child’s confidence and curiosity.</p>
+
+        <div class="grid-4">
+          <div class="card">
+            <h3 style="font-size:1.15rem;">Caring Environment</h3>
+            <p style="margin-top:8px; font-size:0.9rem; color:var(--text-body);">Warm, patient educators who know every child by name and encourage gentle confidence.</p>
+          </div>
+          <div class="card">
+            <h3 style="font-size:1.15rem;">Play-Based Learning</h3>
+            <p style="margin-top:8px; font-size:0.9rem; color:var(--text-body);">Hands-on storytelling, early numeracy, art, and music that make learning natural.</p>
+          </div>
+          <div class="card">
+            <h3 style="font-size:1.15rem;">Accessible Campus &amp; Parking</h3>
+            <p style="margin-top:8px; font-size:0.9rem; color:var(--text-body);">Wheelchair-accessible entrance and dedicated accessible parking lot for all families.</p>
+          </div>
+          <div class="card">
+            <h3 style="font-size:1.15rem;">Strong Parent Communication</h3>
+            <p style="margin-top:8px; font-size:0.9rem; color:var(--text-body);">Open, regular check-ins so families stay informed on daily growth and wellbeing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="programs" class="section section-sage reveal">
+      <div class="container">
+        <p class="kicker">Early-Years Stages</p>
+        <h2 class="section-title">Thoughtful Programs for Ages 3 to 6</h2>
+        <p class="section-lead">Parents are invited to confirm exact age bands, class placement, and curriculum details during their campus visit.</p>
+
+        <div class="grid-3">
+          <article class="program-card">
+            <div class="program-body">
+              <p class="meta-line">Approx. Ages 3 – 4 · Gentle First Steps</p>
+              <h3>Playgroup</h3>
+              <p>A comforting introduction to classroom routines through sensory toys, songs, and joyful sharing.</p>
+              <ul class="program-list">
+                <li>• Social comfort &amp; gentle settling in</li>
+                <li>• Fine motor sorting &amp; sensory play</li>
+                <li>• Rhymes, stories &amp; early vocabulary</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="program-card">
+            <div class="program-body">
+              <p class="meta-line">Approx. Ages 4 – 5 · Curiosity &amp; Expression</p>
+              <h3>Pre-Primary 1 (PP1)</h3>
+              <p>Structured play and guided activities that spark early letter sounds, counting, and creative expression.</p>
+              <ul class="program-list">
+                <li>• Pre-reading phonics &amp; story circle</li>
+                <li>• Hands-on counting, shapes &amp; patterns</li>
+                <li>• Art, music &amp; outdoor exploration</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="program-card">
+            <div class="program-body">
+              <p class="meta-line">Approx. Ages 5 – 6 · Primary Readiness</p>
+              <h3>Pre-Primary 2 (PP2)</h3>
+              <p>Developing independence, foundational literacy and numeracy, and readiness for primary school.</p>
+              <ul class="program-list">
+                <li>• Foundational reading &amp; early writing</li>
+                <li>• Number sense &amp; collaborative projects</li>
+                <li>• Confidence, empathy &amp; coordination</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="routine" class="section reveal">
+      <div class="container split-2">
+        <div>
+          <p class="kicker">A Typical Day</p>
+          <h2 class="section-title">Daily Routine &amp; Learning Rhythm</h2>
+          <p class="section-lead">Exact daily timings are confirmed with parents upon enrollment.</p>
+          <ol class="routine-list">
+            <li class="routine-item"><div><span class="time-nums">07:30 – 08:30</span><h3 style="font-size:1.05rem;">Arrival &amp; Free Play</h3><p style="font-size:0.88rem; color:var(--text-body);">Warm greetings, blocks, puzzles, and calm morning settle-in.</p></div></li>
+            <li class="routine-item"><div><span class="time-nums">08:30 – 09:00</span><h3 style="font-size:1.05rem;">Morning Circle</h3><p style="font-size:0.88rem; color:var(--text-body);">Welcome songs, calendar, and group sharing.</p></div></li>
+            <li class="routine-item"><div><span class="time-nums">09:00 – 10:30</span><h3 style="font-size:1.05rem;">Learning Activities</h3><p style="font-size:0.88rem; color:var(--text-body);">Literacy, counting, creative arts, and guided discovery.</p></div></li>
+            <li class="routine-item"><div><span class="time-nums">10:30 – 11:30</span><h3 style="font-size:1.05rem;">Snack &amp; Outdoor Play</h3><p style="font-size:0.88rem; color:var(--text-body);">Mid-morning break and supervised outdoor garden games.</p></div></li>
+            <li class="routine-item"><div><span class="time-nums">12:00 – 14:00</span><h3 style="font-size:1.05rem;">Lunch &amp; Rest</h3><p style="font-size:0.88rem; color:var(--text-body);">Mealtime, quiet rest for younger learners, and story time.</p></div></li>
+            <li class="routine-item"><div><span class="time-nums">14:30 – 16:00</span><h3 style="font-size:1.05rem;">Afternoon Play &amp; Pick-Up</h3><p style="font-size:0.88rem; color:var(--text-body);">Table activities, tidy-up, and safe parent hand-over.</p></div></li>
+          </ol>
+        </div>
+
+        <div>
+          <div class="info-panel">
+            <h3 style="font-size:1.3rem;">Opening Hours</h3>
+            <p style="margin-top:12px; font-weight:600;">Monday – Friday: 7:00 AM – 4:00 PM</p>
+            <p style="margin-top:4px; font-size:0.85rem; color:var(--text-body);">Confirm exact drop-off &amp; pick-up times with the school.</p>
+            <p style="margin-top:14px; font-weight:600;">Saturdays &amp; Sundays: Closed</p>
+          </div>
+          <div class="access-panel">
+            <h3 style="font-size:1.3rem;">Campus Accessibility</h3>
+            <p style="margin-top:10px; font-size:0.9rem; color:var(--text-body);"><strong>Wheelchair-Accessible Entrance:</strong> Step-free, smooth access paths for all visitors and learners.</p>
+            <p style="margin-top:10px; font-size:0.9rem; color:var(--text-body);"><strong>Wheelchair-Accessible Parking Lot:</strong> Convenient on-site accessible parking spaces.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="admissions" class="section section-amber reveal">
+      <div class="container">
+        <p class="kicker">Admissions</p>
+        <h2 class="section-title">How to Enroll Your Child</h2>
+        <div class="grid-3">
+          <div class="card"><strong class="font-display" style="color:var(--green); font-size:1.4rem;">01.</strong><h3 style="margin-top:6px;">Call or Message Us</h3><p style="margin-top:8px; font-size:0.9rem; color:var(--text-body);">Reach us on 0743 155515 or via our tour inquiry form below.</p></div>
+          <div class="card"><strong class="font-display" style="color:var(--green); font-size:1.4rem;">02.</strong><h3 style="margin-top:6px;">Visit the Campus</h3><p style="margin-top:8px; font-size:0.9rem; color:var(--text-body);">Tour our Ongata Rongai classrooms and meet our caring teachers.</p></div>
+          <div class="card"><strong class="font-display" style="color:var(--green); font-size:1.4rem;">03.</strong><h3 style="margin-top:6px;">Enroll Your Child</h3><p style="margin-top:8px; font-size:0.9rem; color:var(--text-body);">Confirm class placement, schedule, and start date together.</p></div>
+        </div>
+        <div class="card" style="margin-top:24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
+          <div>
+            <strong>Fees, Term Dates &amp; Prospectus</strong>
+            <p style="font-size:0.9rem; color:var(--text-body);">For current tuition fees, term dates, and prospectus details, please contact the school directly.</p>
+          </div>
+          <a href="tel:+254743155515" class="btn btn-green">Call 0743 155515</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="tour-form" class="section reveal">
+      <div class="container split-2">
+        <div>
+          <p class="kicker">Schedule a Visit</p>
+          <h2 class="section-title">Book a School Tour</h2>
+          <p class="section-lead">Send us your details to arrange a campus tour in Ongata Rongai or ask about Playgroup, PP1, and PP2 availability.</p>
+          <div style="margin-top:24px; font-size:0.92rem; display:grid; gap:10px; color:var(--text-body);">
+            <div><strong>Phone / WhatsApp:</strong> <a href="tel:+254743155515">0743 155515 (+254 743 155515)</a></div>
+            <div><strong>Email:</strong> <a href="mailto:goodhavenschools@gmail.com">goodhavenschools@gmail.com</a></div>
+            <div><strong>Location:</strong> Ongata Rongai, Kajiado County, Kenya</div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form id="booking-form" novalidate style="display:grid; gap:16px;">
+            <div class="form-grid">
+              <div>
+                <label for="parentName">Parent's Name</label>
+                <input id="parentName" type="text" required placeholder="e.g. Grace Wanjiku" />
+              </div>
+              <div>
+                <label for="phone">Phone Number</label>
+                <input id="phone" type="tel" required placeholder="e.g. 0712 345 678" />
+              </div>
+            </div>
+            <div>
+              <label for="childAge">Child's Age</label>
+              <select id="childAge">
+                <option value="Under 3 years">Under 3 years</option>
+                <option value="3 years" selected>3 years (Playgroup)</option>
+                <option value="4 years">4 years (PP1)</option>
+                <option value="5 years">5 years (PP2)</option>
+                <option value="6 years">6 years (PP2)</option>
+              </select>
+            </div>
+            <div>
+              <label for="message">Message</label>
+              <textarea id="message" rows="4" placeholder="Preferred visit day or questions..."></textarea>
+            </div>
+            <p id="form-error" style="display:none; color:#9F1239; background:#FFF1F2; padding:10px 14px; border-radius:10px; font-size:0.88rem;"></p>
+            <button type="submit" class="btn btn-green">Submit Tour Request →</button>
+          </form>
+
+          <div id="form-success" style="display:none;">
+            <h3 style="font-size:1.5rem; color:var(--green-dark);">Thank You!</h3>
+            <p id="success-summary" style="margin-top:8px; color:var(--text-body); font-size:0.95rem;"></p>
+            <div style="margin-top:20px; display:flex; flex-wrap:wrap; gap:12px;">
+              <a id="wa-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-green">Send Directly via WhatsApp (+254743155515)</a>
+              <button id="reset-form-btn" type="button" class="btn btn-outline">Send Another Inquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong class="font-display" style="font-size:1.15rem;">Good Haven Kindergarten</strong>
+          <p style="margin-top:10px; font-size:0.88rem; color:var(--text-body);">Warm, safe, and inclusive early-years learning in Ongata Rongai, Kajiado County, Kenya.</p>
+          <p style="margin-top:12px;"><a href="https://www.facebook.com/search/top?q=Good%20Haven%20Kindergarten%20Ongata%20Rongai" target="_blank" rel="noopener noreferrer" style="color:var(--sky); font-weight:600; font-size:0.9rem;">Visit Our Facebook Page →</a></p>
+        </div>
+        <div>
+          <strong class="font-display">Contact</strong>
+          <p style="margin-top:10px; font-size:0.88rem;"><a href="tel:+254743155515">0743 155515 (+254 743 155515)</a></p>
+          <p style="margin-top:6px; font-size:0.88rem;"><a href="mailto:goodhavenschools@gmail.com">goodhavenschools@gmail.com</a></p>
+          <p style="margin-top:6px; font-size:0.88rem; color:var(--text-body);">Ongata Rongai, Kajiado County</p>
+        </div>
+        <div>
+          <strong class="font-display">Opening Hours</strong>
+          <p style="margin-top:10px; font-size:0.88rem;">Mon – Fri: 7:00 AM – 4:00 PM</p>
+          <p style="margin-top:4px; font-size:0.8rem; color:var(--text-muted);">Confirm exact drop-off &amp; pick-up times with the school.</p>
+          <p style="margin-top:6px; font-size:0.88rem; color:var(--text-body);">Closed Saturdays &amp; Sundays</p>
+        </div>
+        <div>
+          <strong class="font-display">Accessibility</strong>
+          <p style="margin-top:10px; font-size:0.88rem; color:var(--text-body);">♿ Wheelchair-Accessible Entrance</p>
+          <p style="margin-top:6px; font-size:0.88rem; color:var(--text-body);">🅿 Wheelchair-Accessible Parking Lot</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> Good Haven Kindergarten · Ongata Rongai, Kenya.</span>
+        <span>Early Years (Ages 3 – 6)</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/254743155515?text=Hello%20Good%20Haven%20Kindergarten%2C%20I%20would%20like%20to%20inquire%20about%20enrollment." target="_blank" rel="noopener noreferrer">
+    WhatsApp Us
+  </a>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile drawer
+    const menuBtn = document.getElementById('menu-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    menuBtn.addEventListener('click', () => {
+      const open = drawer.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '✕' : '☰';
+    });
+    drawer.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        drawer.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = '☰';
+      });
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach((el) => io.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('visible'));
+    }
+
+    // Interactive Tour Form + WhatsApp handoff
+    const form = document.getElementById('booking-form');
+    const successBox = document.getElementById('form-success');
+    const errorBox = document.getElementById('form-error');
+    const summary = document.getElementById('success-summary');
+    const waLink = document.getElementById('wa-direct-link');
+    const resetBtn = document.getElementById('reset-form-btn');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('parentName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const age = document.getElementById('childAge').value;
+      const msg = document.getElementById('message').value.trim();
+
+      if (!name || phone.replace(/\D/g, '').length < 9) {
+        errorBox.textContent = 'Please enter your name and a valid phone number (e.g. 0743 155515).';
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      errorBox.style.display = 'none';
+      const lines = [
+        'Hello Good Haven Kindergarten,',
+        'My name is ' + name + ' (' + phone + ').',
+        'I would like to book a school tour for my child (Age: ' + age + ').',
+        msg ? 'Message: ' + msg : ''
+      ].filter(Boolean).join('\n');
+
+      waLink.href = 'https://wa.me/254743155515?text=' + encodeURIComponent(lines);
+      summary.textContent = 'Thank you, ' + name + '. Your tour inquiry for a ' + age + ' child is ready. Send it directly via WhatsApp or call us on 0743 155515.';
+      form.style.display = 'none';
+      successBox.style.display = 'block';
+    });
+
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      successBox.style.display = 'none';
+      form.style.display = 'grid';
+    });
+
+    // Animated Hero Canvas Background
+    (function initCanvas() {
+      const canvas = document.getElementById('hero-canvas');
+      const ctx = canvas.getContext('2d');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let w = 0, h = 0;
+      const shapes = [];
+      const colors = ['rgba(224,242,254,0.75)', 'rgba(251,191,36,0.4)', 'rgba(134,239,172,0.42)', 'rgba(186,230,253,0.48)'];
+
+      function resize() {
+        w = canvas.parentElement.clientWidth;
+        h = canvas.parentElement.clientHeight;
+        canvas.width = w;
+        canvas.height = h;
+        shapes.length = 0;
+        for (let i = 0; i < 18; i++) {
+          shapes.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.3,
+            vy: (Math.random() - 0.5) * 0.25,
+            r: 12 + Math.random() * 24,
+            c: colors[i % colors.length]
+          });
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const s of shapes) {
+          if (!reduceMotion) {
+            s.x += s.vx;
+            s.y += s.vy;
+            if (s.x > w + 40) s.x = -40;
+            if (s.x < -40) s.x = w + 40;
+            if (s.y > h + 40) s.y = -40;
+            if (s.y < -40) s.y = h + 40;
+          }
+          ctx.fillStyle = s.c;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (!reduceMotion) requestAnimationFrame(draw);
+      }
+
+      resize();
+      draw();
+      window.addEventListener('resize', resize);
+    })();
+  </script>
+</body>
+</html>
